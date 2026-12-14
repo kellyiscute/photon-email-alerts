@@ -1,0 +1,76 @@
+{
+  "$schema": "https://photon.codes/schema/template/v1.json",
+  "specVersion": 1,
+  "compatibilityDate": "2026-10-13",
+  "name": "email-alerts",
+  "version": "0.1.0",
+  "title": "Email Alerts",
+  "description": "Forward your inbox to Photon and get a text on iMessage, WhatsApp, Telegram or SMS when an important email arrives, with a one-line summary. Never replies to email.",
+  "icon": "./icon.svg",
+  "license": "MIT",
+  "links": {
+    "docs": "./README.md"
+  },
+  // Email brings the mail in; one chat channel carries the alerts out.
+  // WhatsApp Business is left out because it can't send free text after 24 hours.
+  "channels": [
+    { "type": "email" },
+    { "type": "imessage" },
+    { "type": "whatsapp_personal" },
+    { "type": "telegram" },
+    { "type": "sms" }
+  ],
+  "delivery": {
+    "type": "webhook",
+    "path": "/api/photon/webhook",
+    "signature": "standard-webhooks"
+  },
+  "bindings": {
+    "PHOTON_PROJECT_ID": "photon.project.id",
+    "PHOTON_API_KEY": "photon.project.secret",
+    "PHOTON_API_URL": "photon.api.url",
+    "PHOTON_WEBHOOK_SECRET": "photon.webhook.secret",
+    // Only these people can pair a chat. Empty on a dedicated line, so OWNER_HANDLES covers that case.
+    "OWNER_PHONES": { "from": "photon.owner.phones", "format": "csv" }
+  },
+  "vars": {
+    "OPENROUTER_API_KEY": {
+      "type": "secret",
+      "title": "OpenRouter API key",
+      "description": "Used to call the language model that judges each email.",
+      "link": "https://openrouter.ai/keys"
+    },
+    "OWNER_HANDLES": {
+      "type": "string",
+      "title": "Your phone number or Telegram username",
+      "description": "Comma-separated. Needed on a dedicated line; on a shared line your paired phone is used. Only these can pair the chat that gets alerts.",
+      "required": false,
+      "placeholder": "+15551234567"
+    },
+    "ALERT_RULES": {
+      "type": "string",
+      "title": "What counts as important",
+      "description": "Optional, in plain words. For example: anything from my manager, invoices, interview invites. Never newsletters.",
+      "required": false
+    },
+    "OPENROUTER_MODEL": {
+      "type": "string",
+      "title": "Model",
+      "description": "OpenRouter model ID.",
+      "default": "~anthropic/claude-sonnet-latest",
+      "advanced": true
+    }
+  },
+  "hosts": {
+    "railway": {
+      "build": { "type": "dockerfile", "path": "Dockerfile" },
+      // Remembers which chat to text, so alerts survive a redeploy.
+      "volumes": [{ "mountPath": "/data", "sizeMB": 128 }],
+      "restartPolicy": "on-failure"
+    }
+  },
+  "selfRun": {
+    "guide": "./README.md#run-it-yourself",
+    "envFile": ".env"
+  }
+}

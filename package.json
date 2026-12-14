@@ -1,0 +1,18 @@
+{
+  "name": "photon-email-alerts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Texts you on iMessage, WhatsApp, Telegram or SMS when an important email arrives. A Photon template.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "standardwebhooks": "1.4.2"
+  }
+}
