@@ -3,7 +3,7 @@
   "specVersion": 1,
   "compatibilityDate": "2026-10-13",
   "name": "email-alerts",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "Email Alerts",
   "description": "Forward your inbox to Photon and get a text on iMessage, WhatsApp, Telegram or SMS when an important email arrives, with a one-line summary. Never replies to email.",
   "icon": "./icon.svg",

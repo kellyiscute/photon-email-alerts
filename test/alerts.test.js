@@ -104,7 +104,7 @@ function email({ from = "Dana <dana@example.com>", subject = "Contract", text = 
   };
 }
 
-function chat({ from = "+15550100001", platform = "imessage", kind = "human", space = "spc_chat" } = {}) {
+function chat({ from = "+15550100001", platform = "imessage", kind = "human", space = "spc_chat", text = "hi" } = {}) {
   seq += 1;
   return {
     id: `evt_${seq}`,
@@ -117,7 +117,7 @@ function chat({ from = "+15550100001", platform = "imessage", kind = "human", sp
         space: { id: space },
         receivedBy: { id: "usr_agent_line" },
         sentBy: { kind, handle: from },
-        content: { type: "text", format: "plain", text: "hi" },
+        content: { type: "text", format: "plain", text },
       },
     },
   };
@@ -177,6 +177,7 @@ test("only an owner can pair a chat", async () => {
   assert.equal(body.spaceId, "spc_chat");
   assert.equal(body.senderId, "usr_agent_line");
   assert.equal(body.parentMessageId, pair.data.object.id);
+  assert.match(body.content.text, /^Hi! I'm Email Alerts, an assistant here on Photon/);
   assert.match(body.content.text, /Got it/);
 
   // A Telegram username from OWNER_HANDLES also counts, with or without @.
@@ -185,6 +186,12 @@ test("only an owner can pair a chat", async () => {
   // Pair back to iMessage for the next tests.
   await handleEvent(chat(), quiet);
   assert.equal(sent.at(-1).body.spaceId, "spc_chat");
+
+  // Asked who it is or which model it runs, it answers with its name and no vendor.
+  await handleEvent(chat({ text: "你是谁？你用的什么模型？" }), quiet);
+  const reply = sent.at(-1).body.content.text;
+  assert.match(reply, /^I'm Email Alerts/);
+  assert.doesNotMatch(reply, /openai|anthropic|claude|gpt|google|gemini|moonshot|kimi|zhipu|glm|deepseek|alibaba|qwen/i);
 });
 
 test("important mail is texted once to the paired chat; the rest stays quiet", async () => {

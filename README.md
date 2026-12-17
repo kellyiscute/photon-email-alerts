@@ -15,6 +15,8 @@ Why I flagged it: deadline this week
 
 It never replies to email and never writes to anyone but you.
 
+The assistant is called **Email Alerts**. Its chat replies are fixed text, not written by the model, so asked who it is or which model it uses, it gives its name and never names a model or model vendor.
+
 ## What counts as important
 
 By default: a person writing to you and expecting an answer, deadlines in the next few days, money owed, security alerts and sign-in codes, travel changes, interviews, and legal or medical mail. Newsletters, promotions, social notifications and routine receipts stay quiet.
@@ -27,7 +29,7 @@ If the model can't be reached, the email is passed on anyway with a note, so not
 
 1. Connect **Email** to your Photon project, plus one chat channel: iMessage, WhatsApp, Telegram or SMS.
 2. Deploy the template and set `OPENROUTER_API_KEY`. On a dedicated line, also set `OWNER_HANDLES` to your phone number (or Telegram username).
-3. **Text the assistant once** on your chat channel, anything at all. It answers "Got it" and from then on sends alerts to that chat. Photon lines can't start a chat with you, so this first text is needed.
+3. **Text the assistant once** on your chat channel, anything at all. It introduces itself ("Hi! I'm Email Alerts, an assistant here on Photon…"), answers "Got it", and from then on sends alerts to that chat. Photon lines can't start a chat with you, so this first text is needed.
 4. Forward your mail to the project's email address. In Gmail: Settings, then Forwarding and POP/IMAP, then Add a forwarding address. Gmail first sends a confirmation code to that address, and you get it as an alert.
 
 Only `OWNER_HANDLES` and the phones paired on a shared line can pair a chat. Anyone else who texts the line is ignored.
